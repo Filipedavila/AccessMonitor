@@ -6,6 +6,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    envPrefix: ['VITE_', 'ACCESSMONITOR_'],
     base: env.VITE_BASE_URL || '/',
     server: {
       port: 3000,

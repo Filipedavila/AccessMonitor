@@ -1,0 +1,162 @@
+.report_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.report_actions_group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.see_page_menu {
+  position: relative;
+}
+
+.see_page_menu_list {
+  position: absolute;
+  z-index: 1;
+  min-width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  list-style: none;
+  white-space: nowrap;
+  border-radius: 25px;
+  background-color: var(--ama-color-brand-primary);
+}
+
+.see_page_menu_list button,
+.see_page_menu_list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: none;
+  background-color: transparent;
+  color: var(--ama-color-background-white);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Global link styles would otherwise paint it blue on blue */
+.see_page_menu_list a,
+.see_page_menu_list a span {
+  color: var(--ama-color-background-white) !important;
+}
+
+.see_page_menu_list button:hover span,
+.see_page_menu_list a:hover span {
+  text-decoration: underline;
+}
+
+/* Small screens: one full-width action per row */
+@media (max-width: 575px) {
+  .report_actions,
+  .report_actions_group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .report_actions .ama.btn {
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .see_page_menu_list {
+    position: static;
+  }
+}
+
+/* Dark theme: summary page */
+.dark_mode-resume .report_actions .ama.btn {
+  background-color: var(--ama-color-text-blue) !important;
+  color: var(--ama-color-background-dark-lighter);
+}
+
+.dark_mode-resume .report_actions .ama.btn:not(:focus) {
+  border-color: var(--ama-color-text-blue);
+}
+
+.dark_mode-resume .report_actions .ama.btn:active {
+  background-color: var(--ama-color-text-blue) !important;
+  color: var(--ama-color-background-dark-lighter) !important;
+}
+
+.dark_mode-resume .ama.btn:hover {
+  background-color: transparent !important;
+  border-color: var(--ama-color-text-blue);
+  color: var(--ama-color-text-blue);
+}
+
+.dark_mode-resume .report_actions_group .ama.btn {
+  background-color: var(--ama-color-background-dark-lighter) !important;
+  color: var(--ama-color-text-blue);
+}
+
+.dark_mode-resume .report_actions_group .ama.btn:not(:focus) {
+  border-color: var(--ama-color-background-dark-lighter);
+}
+
+.dark_mode-resume .see_page_menu_list,
+.dark_mode-resume .report_actions_group .ama.btn:hover,
+.dark_mode-resume .see_page_menu_list button,
+.dark_mode-resume .see_page_menu_list a {
+  background-color: var(--ama-color-text-blue) !important;
+  color: var(--ama-color-background-dark-lighter);
+}
+
+.dark_mode-resume .report_actions_group .ama.btn:not(:focus) {
+  border-color: transparent;
+}
+
+.dark_mode-resume .see_page_menu_list a,
+.dark_mode-resume .see_page_menu_list a span,
+.dark_mode-resume .see_page_menu_list button {
+  color: var(--ama-color-background-dark-lighter) !important;
+}
+
+/* Dark theme: code page */
+.dark_mode-code .ama.btn {
+  background-color: var(--ama-color-text-blue) !important;
+  color: var(--ama-color-background-dark-lighter);
+}
+
+.dark_mode-code .ama.btn:not(:focus) {
+  border-color: var(--ama-color-text-blue);
+}
+
+.dark_mode-code .ama.btn:active {
+  background-color: var(--ama-color-text-blue) !important;
+  color: var(--ama-color-background-dark-lighter) !important;
+}
+
+.dark_mode-code .ama.btn:hover {
+  background-color: transparent !important;
+  border-color: var(--ama-color-text-blue);
+  color: var(--ama-color-text-blue);
+}
+
+.dark_mode-code .ama.btn:focus {
+  color: var(--ama-color-text-grey) !important;
+}
+
+.dark_mode-code .report_actions_group .ama.btn:focus {
+  color: var(--ama-color-text-blue) !important;
+}
+
+.dark_mode-code .report_actions_group .ama.btn {
+  background-color: var(--ama-color-background-dark-lighter) !important;
+
+  color: var(--ama-color-text-blue);
+}
+
+.dark_mode-code .report_actions_group .ama.btn:not(:focus) {
+  border-color: var(--ama-color-background-dark-lighter);
+}

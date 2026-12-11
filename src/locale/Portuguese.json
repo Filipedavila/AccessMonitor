@@ -61,6 +61,9 @@
       }
     },
     "HOME_PAGE": {
+      "see_also": "consulte também",
+      "chrome_extension": "Extensão para Chrome",
+      "accessmonitor_tests": "Testes AccessMonitor",
       "header": "Obtenha um relatório de acessibilidade através de um dos seguintes métodos",
       "intro_text": "A sua página Web é acessível?",
       "intro_text_content": "Obtenha um relatório de acessibilidade através de um dos seguintes métodos:",

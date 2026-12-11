@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
-import type { Theme } from '../types';
+
+export type Theme = 'light' | 'dark';
 
 export interface ThemeContextType {
   theme: Theme;

@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ErrorType } from '../types';
+import type { ErrorType } from './types';
 
 interface EvaluationErrorProps {
   error: ErrorType;

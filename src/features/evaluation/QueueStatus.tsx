@@ -1,8 +1,8 @@
 import { Button, Icon, LoadingComponent } from '@a12e/accessmonitor-ds';
 import { useTranslation } from 'react-i18next';
 import type { JSX } from 'react';
-import type { EvaluationState, Theme } from '../../../types';
-import './styles.css';
+import type { Theme } from '@/context/useTheme';
+import type { EvaluationState } from './types';
 
 interface QueueStatusProps {
   evaluation: EvaluationState;

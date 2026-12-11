@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { ReactNode, FC } from 'react';
-import type { Theme } from '../types';
-import { ThemeContext, type ThemeContextType } from './useTheme';
+import { ThemeContext, type Theme, type ThemeContextType } from './useTheme';
 
 export interface ThemeProviderProps {
   children: ReactNode;

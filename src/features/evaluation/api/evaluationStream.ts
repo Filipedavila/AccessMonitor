@@ -1,4 +1,4 @@
-import { API_PATHS, API_URL } from '../config/api';
+import { API_PATHS, API_URL } from '@/config/api';
 import type { StreamEvent } from '../types';
 import { createSseParser } from './sse';
 

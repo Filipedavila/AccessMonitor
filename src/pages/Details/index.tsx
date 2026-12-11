@@ -1,8 +1,9 @@
-import { useEffect, useState, type JSX } from 'react';
+import type { JSX } from 'react';
 import { TableDetails } from './_components/TableDetails';
+import { EvaluationError } from '../../components/EvaluationError';
 import './styles.css';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 import { Breadcrumb, Icon, LoadingComponent } from '@a12e/accessmonitor-ds';
 
 import { ruleset } from '@a12e/accessmonitor-rulesets';
@@ -10,7 +11,7 @@ import { useParams, useNavigate, useLocation } from 'react-router-dom';
 
 import { useFetchData } from '../../hooks/useFetchData';
 
-import { pathURL } from '../../App';
+import { pathURL } from '../../config/paths';
 import type { AssertionEvidenceItem } from '../../types';
 
 interface RulesetEntry {
@@ -27,8 +28,6 @@ export default function Details(): JSX.Element {
   const { details } = useParams<{ details: string }>();
   const { theme } = useTheme();
 
-  const [error] = useState<string | false>(false);
-
   const locationState = location.state as {
     contentHtml?: string;
     file?: File;
@@ -43,12 +42,13 @@ export default function Details(): JSX.Element {
   const isHtml = urlSegment === 'html';
   const decodedUrl = isHtml ? '' : decodeURIComponent(urlSegment);
 
-  const { dataProcess, loadingProgress, originalData } = useFetchData(
-    isHtml ? 'html' : urlSegment,
-    contentHtml ?? '',
-    decodedUrl,
-    file,
-  );
+  const { dataProcess, loadingProgress, originalData, error, invalidate } =
+    useFetchData(
+      isHtml ? 'html' : urlSegment,
+      contentHtml ?? '',
+      decodedUrl,
+      file,
+    );
   const url = dataProcess?.metadata?.url;
 
   const handleGoBack = (): void => {
@@ -82,7 +82,10 @@ export default function Details(): JSX.Element {
     }
   }
 
-  const [evidence, setEvidence] = useState<AssertionEvidenceItem[]>([]);
+  const testKey = testName ?? details;
+  const evidence: AssertionEvidenceItem[] = [
+    ...((testKey && originalData?.scoring?.assertionEvidence?.[testKey]) || []),
+  ];
 
   const occurrences = evidence.reduce(
     (acc, item) => acc + item.elements.length,
@@ -97,33 +100,16 @@ export default function Details(): JSX.Element {
   const dataBreadCrumb = [
     { title: 'Access Monitor', href: `${pathURL}` },
     { title: url || 'html', href: '' },
-    {
+  ];
+  // Sem relatório não há contagem: não anunciar "0 elementos".
+  if (originalData) {
+    dataBreadCrumb.push({
       title: testResult
         .replace('{{value}}', String(occurrences))
         .replace(/<[^>]*>/g, ''),
       href: '#',
-    },
-  ];
-
-  useEffect(() => {
-    if (!originalData) return;
-    const dataReport = originalData.scoring?.assertionEvidence;
-
-    if (!dataReport) {
-      setEvidence([]);
-      return;
-    }
-
-    const testKey = testName ?? details;
-    if (!testKey) {
-      setEvidence([]);
-      return;
-    }
-    const items: AssertionEvidenceItem[] = [
-      ...(originalData.scoring?.assertionEvidence?.[testKey] ?? []),
-    ];
-    setEvidence(items);
-  }, [originalData, details, testName]);
+    });
+  }
 
   const verdict = evidence[0]?.verdict;
 
@@ -170,7 +156,9 @@ export default function Details(): JSX.Element {
               darkTheme={theme}
             />
           </section>
-        ) : !error ? (
+        ) : error ? (
+          <EvaluationError error={error} onRetry={() => void invalidate()} />
+        ) : originalData ? (
           <>
             <div className="bg-white show_details">
               <div className="d-flex flex-row justify-content-between align-items-center show_details-container">
@@ -207,9 +195,7 @@ export default function Details(): JSX.Element {
               <TableDetails evidence={evidence} domainUrl={url} />
             </div>
           </>
-        ) : (
-          <h3>{error}</h3>
-        )}
+        ) : null}
       </div>
     </>
   );

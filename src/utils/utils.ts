@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+import type { ProcessedDataFull } from '../types';
 import { ruleset } from '@a12e/accessmonitor-rulesets';
 import { saveAs } from 'file-saver';
 
@@ -42,8 +44,13 @@ export function convertBytes(length: number) {
   }
 }
 
-export function downloadCSV(dataProcess: any, t: any) {
-  const data = [];
+export function downloadCSV(
+  dataProcess: ProcessedDataFull | null,
+  t: TFunction,
+) {
+  if (!dataProcess) return;
+
+  const data: (string | number)[][] = [];
 
   let error, level, desc, num;
   const descs = [
@@ -85,9 +92,9 @@ export function downloadCSV(dataProcess: any, t: any) {
         level,
         sc,
         desc,
-        num === undefined ? 0 : isNaN(parseInt(num)) ? 1 : num,
-        !isNaN(parseInt(num)) ? '' : num,
-        dataProcess?.metadata?.score.replace('.', ','),
+        num === undefined ? 0 : isNaN(parseInt(String(num))) ? 1 : num,
+        !isNaN(parseInt(String(num))) ? '' : num,
+        String(dataProcess.metadata.score).replace('.', ','),
       );
       data.push(rowData);
     }
@@ -96,17 +103,29 @@ export function downloadCSV(dataProcess: any, t: any) {
   const labels = [];
   for (const row in data) {
     if (data[row]) {
-      data[row][6] = t(`${data[row][6]}`).replace(
+      data[row][6] = String(t(`${data[row][6]}`)).replace(
         '{{value}}',
-        data[row][8] ? data[row][8] : data[row][7],
+        String(data[row][8] ? data[row][8] : data[row][7]),
       );
-      data[row][6] = data[row][6].replace(new RegExp('<mark>', 'g'), '');
-      data[row][6] = data[row][6].replace(new RegExp('</mark>', 'g'), '');
-      data[row][6] = data[row][6].replace(new RegExp('<code>', 'g'), '');
-      data[row][6] = data[row][6].replace(new RegExp('</code>', 'g'), '');
-      data[row][6] = data[row][6].replace(new RegExp('&lt;', 'g'), '');
-      data[row][6] = data[row][6].replace(new RegExp('&gt;', 'g'), '');
-      data[row][3] = t(`${data[row][3]}`);
+      data[row][6] = String(data[row][6]).replace(
+        new RegExp('<mark>', 'g'),
+        '',
+      );
+      data[row][6] = String(data[row][6]).replace(
+        new RegExp('</mark>', 'g'),
+        '',
+      );
+      data[row][6] = String(data[row][6]).replace(
+        new RegExp('<code>', 'g'),
+        '',
+      );
+      data[row][6] = String(data[row][6]).replace(
+        new RegExp('</code>', 'g'),
+        '',
+      );
+      data[row][6] = String(data[row][6]).replace(new RegExp('&lt;', 'g'), '');
+      data[row][6] = String(data[row][6]).replace(new RegExp('&gt;', 'g'), '');
+      data[row][3] = String(t(`${data[row][3]}`));
     }
   }
   labels.push('URI');

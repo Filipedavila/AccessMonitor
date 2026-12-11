@@ -20,8 +20,7 @@ import Detail from './pages/Details';
 import PageCode from './pages/PageCode';
 import Error from './pages/Error';
 import './i18n';
-
-export const pathURL: string = import.meta.env.VITE_BASE_URL || '/';
+import { pathURL } from './config/paths';
 
 export const App: FC = () => {
   const [, setEle] = useState<string>('');

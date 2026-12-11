@@ -12,11 +12,11 @@ import { evaluationQueryKey } from '../../../hooks/useFetchData';
 import './styles.css';
 import { useTranslation } from 'react-i18next';
 
-import { useTheme } from '../../../context/ThemeContext';
+import { useTheme } from '../../../context/useTheme';
 
 import { Button, Icon, Input } from '@a12e/accessmonitor-ds';
 
-import { pathURL } from '../../../App';
+import { pathURL } from '../../../config/paths';
 
 export function InsertUrl(): JSX.Element {
   const [url, setURL] = useState<string>('');

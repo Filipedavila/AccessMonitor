@@ -1,4 +1,3 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
 import { Button, Icon } from '@a12e/accessmonitor-ds';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -6,7 +5,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import type { JSX } from 'react';
 import './styles.css';
 
-import { pathURL } from '../../../App';
+import { pathURL } from '../../../config/paths';
 
 interface ButtonsActionsProps {
   downloadCSV: () => void;

@@ -9,7 +9,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 
-import { useTheme } from '../../../context/ThemeContext';
+import { useTheme } from '../../../context/useTheme';
 import {
   evaluationQueryKey,
   fileQueryTarget,
@@ -18,7 +18,7 @@ import { MAX_FILE_BYTES } from '../../../config/api';
 
 import { Button, Icon } from '@a12e/accessmonitor-ds';
 
-import { pathURL } from '../../../App';
+import { pathURL } from '../../../config/paths';
 
 export function InsertHtmlUpload(): JSX.Element {
   const { t } = useTranslation();

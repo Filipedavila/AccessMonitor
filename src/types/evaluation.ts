@@ -16,9 +16,7 @@ export interface ProcessingEvent {
 }
 
 export type FailedCode =
-  | 'EVALUATION_TIMEOUT'
-  | 'EVALUATION_FAILED'
-  | 'EVALUATION_ABORTED';
+  'EVALUATION_TIMEOUT' | 'EVALUATION_FAILED' | 'EVALUATION_ABORTED';
 
 /** Evento SSE `failed`: erro estruturado emitido pelo backend. */
 export interface FailedEvent {

@@ -7,18 +7,19 @@ import {
 } from '@a12e/accessmonitor-ds';
 
 import { useFetchData } from '../../hooks/useFetchData';
+import { EvaluationError } from '../../components/EvaluationError';
 import { QueueStatus } from './_components/queue-status';
 import { ButtonsActions } from './_components/buttons-revalidation';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 
 import { useTranslation } from 'react-i18next';
 import { downloadCSV } from '../../utils/utils';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 import { optionForAccordion, callbackImgT } from './utils';
 import './styles.css';
 
-import { pathURL } from '../../App';
-import type { AuditReport } from '../../types';
+import { pathURL } from '../../config/paths';
+import type { AuditReport, ErrorType } from '../../types';
 
 interface ResumeProps {
   setEle: (ele: string) => void;
@@ -29,7 +30,7 @@ export default function Resume(_props: ResumeProps): JSX.Element {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [error, setError] = useState<string | false>(false);
+  const [error, setError] = useState<ErrorType | false>(false);
   const locationState = location.state as {
     contentHtml?: string;
     file?: File;
@@ -83,8 +84,6 @@ export default function Resume(_props: ResumeProps): JSX.Element {
 
   function setAllDataResult(ele: string, report: AuditReport | null): void {
     if (!report) return;
-    const rawUrl = report.metadata?.url ?? '';
-
     if (content === 'html') {
       if (ele.startsWith('http://') || ele.startsWith('https://')) {
         window.open(ele, '_blank');
@@ -97,7 +96,7 @@ export default function Resume(_props: ResumeProps): JSX.Element {
       if (ele.startsWith('http://') || ele.startsWith('https://')) {
         window.open(ele, '_blank');
       } else {
-        const encodedURL = encodeURIComponent(rawUrl);
+        const encodedURL = encodeURIComponent(content ?? '');
         navigate(`${pathURL}results/${encodedURL}/${ele}`);
       }
     }
@@ -148,16 +147,10 @@ export default function Resume(_props: ResumeProps): JSX.Element {
             themeClass={themeClass}
           />
         ) : (
-          <div className="error_container" role="alert">
-            <h3>
-              {t(`MISC.errors.${error || 'unexpected'}`, {
-                defaultValue: t('MISC.unexpected_error'),
-              })}
-            </h3>
-            <button type="button" onClick={() => void reRequest()}>
-              {t('RESULTS.actions.re_evaluate')}
-            </button>
-          </div>
+          <EvaluationError
+            error={error || 'unexpected'}
+            onRetry={() => void reRequest()}
+          />
         )}
       </div>
       {!loadingProgress && !error && dataProcess && (

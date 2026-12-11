@@ -4,12 +4,12 @@ import { InsertHtml } from './_components/insert-html';
 import './styles.css';
 
 import { type JSX } from 'react';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 import { Breadcrumb, Tabs } from '@a12e/accessmonitor-ds';
 
 import { useTranslation } from 'react-i18next';
 
-import { pathURL } from '../../App';
+import { pathURL } from '../../config/paths';
 
 export default function Home(): JSX.Element {
   const { t } = useTranslation();

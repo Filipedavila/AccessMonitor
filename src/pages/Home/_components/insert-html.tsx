@@ -3,11 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { evaluationQueryKey } from '../../../hooks/useFetchData';
-import { useTheme } from '../../../context/ThemeContext';
+import { useTheme } from '../../../context/useTheme';
 
 import { TextArea, Button, Icon } from '@a12e/accessmonitor-ds';
 
-import { pathURL } from '../../../App';
+import { pathURL } from '../../../config/paths';
 
 export function InsertHtml(): JSX.Element {
   const { t } = useTranslation();

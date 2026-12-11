@@ -3,8 +3,8 @@ import { Footer, Header } from '@a12e/accessmonitor-ds';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { useTheme } from '../../context/ThemeContext';
-import { pathURL } from '../../App';
+import { useTheme } from '../../context/useTheme';
+import { pathURL } from '../../config/paths';
 import './styles.css';
 
 interface LayoutProps {

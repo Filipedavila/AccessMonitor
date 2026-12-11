@@ -5,12 +5,12 @@ import { Breadcrumb, LoadingComponent } from '@a12e/accessmonitor-ds';
 
 import { useTranslation } from 'react-i18next';
 import type { JSX } from 'react';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 import { useFetchData } from '../../hooks/useFetchData';
 
 import { downloadCSV } from '../../utils/utils';
 
-import { pathURL } from '../../App';
+import { pathURL } from '../../config/paths';
 
 interface PageCodeLocationState {
   contentHtml?: string | null;

@@ -21,7 +21,7 @@ declare module '@a12e/accessmonitor-ds' {
 
   export interface StatisticsHeaderProps {
     readonly darkTheme?: string;
-    readonly stats: any;
+    readonly stats: unknown;
     readonly statsTitles: readonly (string | StatTitleObject)[];
     readonly doubleRow?: boolean;
     readonly title: string;
@@ -231,7 +231,7 @@ declare module '@a12e/accessmonitor-ds' {
   export interface TableComponentProps {
     darkTheme?: string;
     data?: TableOption[] | AccordionOption[];
-    onClick: (element: any) => void;
+    onClick: (element: string) => void;
     caption?: string;
     col1?: string;
     col2?: string;

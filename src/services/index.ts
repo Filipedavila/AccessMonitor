@@ -1,5 +1,3 @@
-/* eslint-disable no-array-constructor */
-
 import {
   ruleset,
   testColors,
@@ -42,6 +40,24 @@ const typedSuccessCriteria = successCriteria as unknown as Record<
   string,
   SuccessCriterionEntry
 >;
+
+// O valor vem de uma página de terceiros e acaba em HTML: só passam códigos de
+// idioma bem formados.
+const LANGUAGE_TAG = /^[A-Za-z0-9-]+$/;
+
+function getDocumentLanguage(html: string): string {
+  const root = new DOMParser().parseFromString(
+    html,
+    'text/html',
+  ).documentElement;
+  const lang = (
+    root.getAttribute('lang') ??
+    root.getAttribute('xml:lang') ??
+    ''
+  ).trim();
+
+  return LANGUAGE_TAG.test(lang) ? lang : '';
+}
 
 export function processData(
   report: EvaluationReport | null | undefined,
@@ -107,7 +123,7 @@ export function processData(
       if (tes === 'titleOk') {
         tnum = String(metadata.title ?? '');
       } else if (tes === 'lang') {
-        tnum = 'pt';
+        tnum = getDocumentLanguage(String(snapshot.html ?? ''));
       } else if (tes === 'langNo') {
         tnum = 'lang';
       } else if (tes === 'titleLong') {

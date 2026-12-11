@@ -1,9 +1,9 @@
 /**
- * Configuração central do backend. `VITE_API_URL` é a origem do backend,
+ * Configuração central do backend. `ACCESSMONITOR_API_URL` é a origem do backend,
  * sem o prefixo `/amp` (ex.: http://localhost:3000).
  */
 export const API_URL: string = (
-  (import.meta.env.VITE_API_URL as string | undefined) ?? ''
+  (import.meta.env.ACCESSMONITOR_API_URL as string | undefined) ?? ''
 ).replace(/\/+$/, '');
 
 export const API_PATHS = {

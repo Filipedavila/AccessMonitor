@@ -169,20 +169,6 @@
     text-align: center;
   }
 
-  .size_and_table_container {
-    width: 100%;
-    display: flex;
-    flex-direction: column !important;
-  }
-
-  .size_container {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: center !important;
-    margin-bottom: 2rem;
-  }
-
   .avaliation_container {
     padding: 30px 15px;
   }
@@ -195,6 +181,36 @@
 
   .dark_mode-resume .mobile-row {
     background-color: var(--ama-color-background-light-lighter) !important;
+  }
+}
+
+/* Same breakpoint as the design system's stacked stats table */
+@media (max-width: 768px) {
+  .size_and_table_container {
+    width: 100%;
+    display: flex;
+    flex-direction: column !important;
+  }
+
+  /* The 80% width and the design system's fixed 66px cells leave the matrix off-centre */
+  .table_container_sumary {
+    width: 100%;
+  }
+
+  .table_container_sumary .practices_found_container {
+    text-align: center;
+  }
+
+  .table_container_sumary .stats_table .mobile-row {
+    flex: 1;
+  }
+
+  .size_container {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center !important;
+    margin-bottom: 2rem;
   }
 }
 

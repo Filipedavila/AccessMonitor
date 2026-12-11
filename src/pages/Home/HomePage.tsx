@@ -1,34 +1,34 @@
-import { InsertHtmlUpload } from './_components/insert-upload-html';
-import { InsertUrl } from './_components/insert-url';
-import { InsertHtml } from './_components/insert-html';
-import './styles.css';
+import { FileForm } from '@/features/evaluation/forms/FileForm';
+import { UrlForm } from '@/features/evaluation/forms/UrlForm';
+import { HtmlForm } from '@/features/evaluation/forms/HtmlForm';
+import './HomePage.css';
 
 import { type JSX } from 'react';
-import { useTheme } from '../../context/useTheme';
+import { useTheme } from '@/context/useTheme';
 import { Breadcrumb, Tabs } from '@a12e/accessmonitor-ds';
 
 import { useTranslation } from 'react-i18next';
 
-import { pathURL } from '../../config/paths';
+import { pathURL } from '@/config/paths';
 
-export default function Home(): JSX.Element {
+export default function HomePage(): JSX.Element {
   const { t } = useTranslation();
 
   const tabs = [
     {
       eventKey: 'tab1',
       title: t('HEADER.dialog.insert_url'),
-      component: <InsertUrl />,
+      component: <UrlForm />,
     },
     {
       eventKey: 'tab2',
       title: t('HEADER.dialog.insert_html'),
-      component: <InsertHtml />,
+      component: <HtmlForm />,
     },
     {
       eventKey: 'tab3',
       title: t('HEADER.dialog.upload_html'),
-      component: <InsertHtmlUpload />,
+      component: <FileForm />,
     },
   ];
 
@@ -55,18 +55,18 @@ export default function Home(): JSX.Element {
         <section className="bg-white px-5 py-2 mb-1 text-end">
           <p className="p-0 m-0">
             <span
-              aria-label="consulte também"
+              aria-label={t('HOME_PAGE.see_also')}
               role="img"
               style={{ marginRight: '0.2em' }}
             >
               🔗
             </span>
             <a href="https://chromewebstore.google.com/detail/accessmonitor-extension/knjdoonhhnjfmigigfgoehhihodndaii?hl=pt-PT&utm_source=ext_sidebar">
-              Extensão para Chrome
+              {t('HOME_PAGE.chrome_extension')}
             </a>{' '}
             |{' '}
             <a href="https://amagovpt.github.io/accessmonitor-rulesets/">
-              Testes AccessMonitor
+              {t('HOME_PAGE.accessmonitor_tests')}
             </a>
             .
           </p>

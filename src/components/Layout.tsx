@@ -3,9 +3,9 @@ import { Footer, Header } from '@a12e/accessmonitor-ds';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { useTheme } from '../../context/useTheme';
-import { pathURL } from '../../config/paths';
-import './styles.css';
+import { useTheme } from '../context/useTheme';
+import { pathURL } from '../config/paths';
+import './Layout.css';
 
 interface LayoutProps {
   children: ReactNode;

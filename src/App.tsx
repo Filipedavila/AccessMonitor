@@ -4,7 +4,7 @@ import './styles/main.css';
 
 import '@a12e/accessmonitor-ds/dist/index.css';
 
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import type { FC } from 'react';
 
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -13,18 +13,16 @@ import { queryClient } from './lib/queryClient';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 import { ThemeProvider } from './context/ThemeContext';
-import Layout from './pages/Layout';
-import Home from './pages/Home';
-import Resume from './pages/Resume';
-import Detail from './pages/Details';
-import PageCode from './pages/PageCode';
-import Error from './pages/Error';
+import Layout from './components/Layout';
+import HomePage from './pages/Home/HomePage';
+import ReportPage from './pages/Report/ReportPage';
+import DetailsPage from './pages/Details/DetailsPage';
+import CodePage from './pages/Code/CodePage';
+import ErrorPage from './pages/Error/ErrorPage';
 import './i18n';
 import { pathURL } from './config/paths';
 
 export const App: FC = () => {
-  const [, setEle] = useState<string>('');
-
   /* Update year in footer until dynamic year is implemented in design system */
   useEffect(() => {
     const footerEl = document.querySelector('footer .ama-typography-body');
@@ -39,28 +37,30 @@ export const App: FC = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <Router>
+        <Router
+          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+        >
           <Layout>
             <Routes>
-              <Route path={`${pathURL}`} element={<Home />} />
+              <Route path={`${pathURL}`} element={<HomePage />} />
 
               <Route
                 path={`${pathURL}results/:content`}
-                element={<Resume setEle={setEle} />}
+                element={<ReportPage />}
               />
 
               <Route
                 path={`${pathURL}results/:content/:details`}
-                element={<Detail />}
+                element={<DetailsPage />}
               />
 
               <Route
                 path={`${pathURL}results/:content/code`}
-                element={<PageCode />}
+                element={<CodePage />}
               />
 
               {/* Error fallback route must be last */}
-              <Route path={`${pathURL}*`} element={<Error />} />
+              <Route path={`${pathURL}*`} element={<ErrorPage />} />
             </Routes>
           </Layout>
         </Router>

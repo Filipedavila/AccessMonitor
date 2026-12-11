@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Button, Icon } from '@a12e/accessmonitor-ds';
 
-import { useTheme } from '../../context/useTheme';
-import { pathURL } from '../../config/paths';
-import './styles.css';
+import { useTheme } from '@/context/useTheme';
+import { pathURL } from '@/config/paths';
+import './ErrorPage.css';
 
 export const ErrorPage: FC = () => {
   const { t } = useTranslation();

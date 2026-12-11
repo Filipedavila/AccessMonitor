@@ -1,30 +1,18 @@
-import {
-  useState,
-  type ChangeEvent,
-  type KeyboardEvent,
-  type FormEvent,
-  type JSX,
-} from 'react';
-import { validateURL } from '../../../utils/utils';
-import { useNavigate } from 'react-router-dom';
-import { useQueryClient } from '@tanstack/react-query';
-import { evaluationQueryKey } from '../../../hooks/useFetchData';
-import './styles.css';
+import { useState, type ChangeEvent, type FormEvent, type JSX } from 'react';
+import { validateURL } from './validation';
+import { useStartEvaluation } from '../hooks/useStartEvaluation';
 import { useTranslation } from 'react-i18next';
 
-import { useTheme } from '../../../context/useTheme';
+import { useTheme } from '@/context/useTheme';
 
 import { Button, Icon, Input } from '@a12e/accessmonitor-ds';
 
-import { pathURL } from '../../../config/paths';
-
-export function InsertUrl(): JSX.Element {
+export function UrlForm(): JSX.Element {
   const [url, setURL] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const { theme } = useTheme();
-  const navigate = useNavigate();
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
+  const startEvaluation = useStartEvaluation();
 
   const handleUrlChange = (event: ChangeEvent<HTMLInputElement>): void => {
     const value = event.target.value;
@@ -32,22 +20,12 @@ export function InsertUrl(): JSX.Element {
     setError(validateURL(value) ? null : t('HOME_PAGE.url_error'));
   };
 
-  const handleSubmit = (event?: FormEvent<HTMLFormElement>): void => {
-    event?.preventDefault();
+  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
+    event.preventDefault();
     if (error || !validateURL(url)) {
       return;
     }
-    void queryClient.removeQueries({
-      queryKey: evaluationQueryKey('url', url),
-    });
-    const encodedURL = encodeURIComponent(url);
-    navigate(`${pathURL}results/${encodedURL}`);
-  };
-
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>): void => {
-    if (e.key === 'Enter' && !isDisabled()) {
-      handleSubmit();
-    }
+    startEvaluation({ kind: 'url', url });
   };
 
   const isDisabled = (): boolean => {
@@ -64,7 +42,6 @@ export function InsertUrl(): JSX.Element {
         type="url"
         error={error ?? undefined}
         onChange={handleUrlChange}
-        onKeyDown={handleKeyDown}
       />
       <Button
         darkTheme={theme}

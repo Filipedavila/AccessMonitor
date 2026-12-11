@@ -6,25 +6,18 @@ import {
   type FormEvent,
   type JSX,
 } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useQueryClient } from '@tanstack/react-query';
 
-import { useTheme } from '../../../context/useTheme';
-import {
-  evaluationQueryKey,
-  fileQueryTarget,
-} from '../../../hooks/useFetchData';
-import { MAX_FILE_BYTES } from '../../../config/api';
+import { useTheme } from '@/context/useTheme';
+import { useStartEvaluation } from '../hooks/useStartEvaluation';
+import { findHtmlFileProblem } from './validation';
+import './fileForm.css';
 
 import { Button, Icon } from '@a12e/accessmonitor-ds';
 
-import { pathURL } from '../../../config/paths';
-
-export function InsertHtmlUpload(): JSX.Element {
+export function FileForm(): JSX.Element {
   const { t } = useTranslation();
   const { theme } = useTheme();
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
+  const startEvaluation = useStartEvaluation();
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -36,31 +29,16 @@ export function InsertHtmlUpload(): JSX.Element {
     }
   };
 
-  // Validação no cliente (o servidor valida de novo): .html e <= 10 MB.
   const handleChange = (event: ChangeEvent<HTMLInputElement>): void => {
-    const selected = event.target.files?.[0];
-    if (!selected) {
-      setFile(null);
-      setError(null);
-    } else if (!/\.html?$/i.test(selected.name)) {
-      setFile(null);
-      setError(t('HOME_PAGE.file_type_error'));
-    } else if (selected.size === 0 || selected.size > MAX_FILE_BYTES) {
-      setFile(null);
-      setError(t('HOME_PAGE.file_size_error'));
-    } else {
-      setFile(selected);
-      setError(null);
-    }
+    const selected = event.target.files?.[0] ?? null;
+    const problem = selected ? findHtmlFileProblem(selected) : null;
+    setFile(problem ? null : selected);
+    setError(problem ? t(`HOME_PAGE.file_${problem}_error`) : null);
   };
 
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
-    if (!file) return;
-    void queryClient.removeQueries({
-      queryKey: evaluationQueryKey('html', fileQueryTarget(file)),
-    });
-    navigate(`${pathURL}results/html`, { state: { file } });
+    if (file) startEvaluation({ kind: 'file', file });
   }
 
   return (

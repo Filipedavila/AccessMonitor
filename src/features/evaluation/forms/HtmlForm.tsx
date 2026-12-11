@@ -1,37 +1,20 @@
 import { useState, type ChangeEvent, type FormEvent, type JSX } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { evaluationQueryKey } from '../../../hooks/useFetchData';
-import { useTheme } from '../../../context/useTheme';
+import { useStartEvaluation } from '../hooks/useStartEvaluation';
+import { useTheme } from '@/context/useTheme';
 
 import { TextArea, Button, Icon } from '@a12e/accessmonitor-ds';
 
-import { pathURL } from '../../../config/paths';
-
-export function InsertHtml(): JSX.Element {
+export function HtmlForm(): JSX.Element {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const [htmlValue, setHtmlValue] = useState<string>('');
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
+  const startEvaluation = useStartEvaluation();
 
-  async function handleSubmit(
-    event: FormEvent<HTMLFormElement>,
-  ): Promise<void> {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    try {
-      const type = 'html';
-      void queryClient.removeQueries({
-        queryKey: evaluationQueryKey('html', htmlValue),
-      });
-      navigate(`${pathURL}results/${type}`, {
-        state: { contentHtml: htmlValue },
-      });
-    } catch (error) {
-      console.log('Erro', error);
-    }
-  }
+    startEvaluation({ kind: 'html', html: htmlValue });
+  };
 
   return (
     <form onSubmit={handleSubmit}>
